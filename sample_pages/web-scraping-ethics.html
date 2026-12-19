@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Responsible Web Scraping</title>
+</head>
+<body>
+  <div id="content">
+    <h1>Responsible Web Scraping</h1>
+    <p>Scraping is a powerful way to collect public information, but it comes with technical and legal responsibilities toward site owners.</p>
+
+    <h2>Respect robots.txt</h2>
+    <p>The robots.txt file tells crawlers which paths they may visit. A well-behaved scraper reads it before requesting any page and skips disallowed paths.</p>
+
+    <h2>Rate limiting</h2>
+    <p>Send requests slowly and back off when the server answers with HTTP 429 or 503. A delay of one second between requests to the same host is a sensible default.</p>
+
+    <h2>Identify your bot</h2>
+    <p>Use a descriptive User-Agent header with contact details so administrators can reach you instead of blocking your traffic.</p>
+
+    <h2>Parsing with Beautiful Soup</h2>
+    <p>Beautiful Soup builds a parse tree from messy HTML. Combine <code>select()</code> CSS selectors with <code>get_text()</code> to extract clean text from each section of a page.</p>
+    <ol>
+      <li>Fetch the HTML with an HTTP client.</li>
+      <li>Parse it into a soup object.</li>
+      <li>Remove navigation, scripts and other noise.</li>
+      <li>Split the content by headings and store each section.</li>
+    </ol>
+  </div>
+  <div class="cookie-banner">We use cookies.</div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ q or "Search" }}{% endblock %}
+{% block content %}
+{% if not q %}
+  <section class="hero">
+    <h1>Search scraped content</h1>
+    <p class="muted">{{ stats.sections }} sections indexed from {{ stats.pages }} page{{ "" if stats.pages == 1 else "s" }}.</p>
+    <form class="search search-large" action="/" method="get" role="search">
+      <input type="search" name="q" placeholder="e.g. virtual environment, &quot;exact phrase&quot;" aria-label="Search" autofocus maxlength="200">
+      <button type="submit">Search</button>
+    </form>
+    <p class="hint">Words are matched by prefix and all must appear. Wrap text in quotes for an exact phrase.</p>
+    {% if stats.pages == 0 %}
+      <p class="notice">Nothing indexed yet. Run <code>python -m app.cli scrape</code> (or <code>docker compose run --rm scraper</code>).</p>
+    {% endif %}
+  </section>
+{% else %}
+  <p class="muted result-count">
+    {{ total }} result{{ "" if total == 1 else "s" }} for <strong>{{ q }}</strong>
+    {% if pages > 1 %}· page {{ page }} of {{ pages }}{% endif %}
+  </p>
+  {% if not hits %}
+    <p class="notice">No sections matched. Try fewer or shorter words.</p>
+  {% endif %}
+  <ol class="results">
+    {% for hit in hits %}
+      <li class="result">
+        <a class="result-title" href="/sections/{{ hit.section_id }}?q={{ q | urlencode }}">{{ hit.heading }}</a>
+        <div class="crumbs">{{ hit.page_title }}{% for h in hit.heading_path[1:-1] %} › {{ h }}{% endfor %}</div>
+        <p class="snippet">{{ hit.snippet | snippet_html }}</p>
+      </li>
+    {% endfor %}
+  </ol>
+  {% if pages > 1 %}
+    <nav class="pager" aria-label="Pagination">
+      {% if page > 1 %}<a href="/?q={{ q | urlencode }}&page={{ page - 1 }}">← Previous</a>{% else %}<span></span>{% endif %}
+      {% if page < pages %}<a href="/?q={{ q | urlencode }}&page={{ page + 1 }}">Next →</a>{% endif %}
+    </nav>
+  {% endif %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }}{% endblock %}
+{% block content %}
+{% set qs = ("?q=" ~ (q | urlencode)) if q else "" %}
+<nav class="crumbs crumbs-top"><a href="/pages">Pages</a> › {{ page.title }}</nav>
+<h1>{{ page.title }}</h1>
+{% if page.description %}<p class="muted">{{ page.description }}</p>{% endif %}
+<p class="meta">
+  {% if is_link(page.url) %}<a href="{{ page.url }}" rel="noopener noreferrer nofollow" target="_blank">{{ page.url }} ↗</a>{% else %}{{ page.url }}{% endif %}
+  · last changed {{ page.last_changed_at }}
+</p>
+
+<div class="page-layout">
+  <aside class="toc">
+    <strong>Contents</strong>
+    <ul>
+      {% for s in sections %}
+        <li class="lvl-{{ s.level }}"><a href="#{{ s.anchor }}">{{ s.heading }}</a></li>
+      {% endfor %}
+    </ul>
+  </aside>
+  <div>
+    {% for s in sections %}
+      <section class="section-card" id="{{ s.anchor }}">
+        <h2><a href="/sections/{{ s.id }}{{ qs }}">{{ s.heading | highlight(terms) }}</a></h2>
+        <div class="content">
+          {% for block in s.content.split("\n\n") %}<p>{{ block | highlight(terms) }}</p>{% endfor %}
+        </div>
+      </section>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

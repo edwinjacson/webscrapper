@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Search{% endblock %} · Web Scrapper</title>
+  <link rel="stylesheet" href="/static/style.css?v={{ version }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/">Web&nbsp;Scrapper</a>
+      <form class="search search-small" action="/" method="get" role="search">
+        <input type="search" name="q" value="{{ q }}" placeholder="Search content…" aria-label="Search" maxlength="200">
+        <button type="submit">Search</button>
+      </form>
+      <nav><a href="/pages">Pages</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="wrap footer">v{{ version }} · <a href="/docs">API docs</a></footer>
+</body>
+</html>

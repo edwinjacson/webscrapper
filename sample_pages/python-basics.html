@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Python Basics Guide</title>
+  <meta name="description" content="A short introduction to Python syntax, data types and environments.">
+  <style>body { font-family: sans-serif; }</style>
+  <script>console.log("this script must not be indexed");</script>
+</head>
+<body>
+  <header role="banner"><a href="/">Dummy Docs</a></header>
+  <nav><a href="#">Home</a> <a href="#">Guides</a> <a href="#">Contact</a></nav>
+  <main>
+    <h1>Python Basics Guide</h1>
+    <p>This guide walks through the building blocks of Python, from installing the interpreter to writing your first functions.</p>
+
+    <h2 id="installation">Installation</h2>
+    <p>Download the latest release from the official website and run the installer. On Linux most distributions already ship a recent Python 3 interpreter.</p>
+
+    <h3>Virtual environments</h3>
+    <p>A virtual environment isolates the packages of one project from another. Create one with <code>python -m venv .venv</code> and activate it before installing dependencies.</p>
+    <ul>
+      <li>Windows: <code>.venv\Scripts\activate</code></li>
+      <li>macOS and Linux: <code>source .venv/bin/activate</code></li>
+    </ul>
+
+    <h2>Data types</h2>
+    <p>Python has several built-in data types. Numbers include integers, floats and complex numbers, while text is stored in immutable strings.</p>
+    <table>
+      <tr><th>Type</th><th>Example</th><th>Mutable</th></tr>
+      <tr><td>list</td><td>[1, 2, 3]</td><td>yes</td></tr>
+      <tr><td>tuple</td><td>(1, 2, 3)</td><td>no</td></tr>
+      <tr><td>dict</td><td>{"a": 1}</td><td>yes</td></tr>
+    </table>
+
+    <h2>Functions</h2>
+    <p>Functions are defined with the <code>def</code> keyword. They can take positional and keyword arguments and return any value.</p>
+    <pre>def greet(name: str) -&gt; str:
+    return f"Hello, {name}!"</pre>
+    <blockquote>Simple is better than complex.</blockquote>
+  </main>
+  <aside>Related: advertisements that should never be indexed.</aside>
+  <footer>© Dummy Docs. All rights reserved.</footer>
+</body>
+</html>

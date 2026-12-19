@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Pages{% endblock %}
+{% block content %}
+<h1>Pages</h1>
+
+<section class="console" id="console" aria-labelledby="console-title">
+  <div class="console-head">
+    <h2 id="console-title">Sources console</h2>
+    {% if admin %}
+      <div class="console-actions">
+        <button type="button" class="btn" id="discard-btn" disabled>Discard changes</button>
+        <button type="button" class="btn" id="save-btn" disabled>Save</button>
+        <button type="button" class="btn btn-primary" id="crawl-btn">Recrawl now</button>
+      </div>
+    {% endif %}
+  </div>
+
+  {% if not admin %}
+    <p class="notice">The sources console is password protected. <a href="/login">Sign in to edit sources and recrawl</a>.</p>
+  {% else %}
+    {% if not protected %}
+      <p class="notice notice-warn">This console is not password protected. Set <code>ADMIN_PASSWORD</code> before exposing the app publicly.</p>
+    {% endif %}
+    <p class="muted small">
+      Each row is one page to scrape: an <strong>http(s) URL</strong>, or a <strong>local file</strong> inside
+      <code>{{ console_data.localDir }}/</code> (wildcards like <code>{{ console_data.localDir }}/*.html</code> work).
+      Save your changes, then press <strong>Recrawl now</strong> to fetch every page and update the stored content.
+    </p>
+
+    <div id="source-rows" class="source-rows"></div>
+    <p id="empty-rows" class="notice" hidden>No sources yet. Add a page below.</p>
+
+    <div class="console-add">
+      <button type="button" class="btn" id="add-btn">+ Add page</button>
+      <details>
+        <summary>Add many at once</summary>
+        <textarea id="bulk-input" rows="4" placeholder="One URL or local path per line, e.g.&#10;https://example.com/docs&#10;{{ console_data.localDir }}/guide.html"></textarea>
+        <button type="button" class="btn" id="bulk-btn">Add lines</button>
+      </details>
+    </div>
+
+    <p id="console-message" class="console-message" role="status" aria-live="polite"></p>
+
+    <div id="crawl-status" class="crawl-status" hidden>
+      <div class="crawl-status-line"><strong id="crawl-title"></strong> <span id="crawl-counts" class="muted"></span></div>
+      <progress id="crawl-progress" max="1" value="0"></progress>
+      <details id="crawl-errors-box" hidden>
+        <summary id="crawl-errors-summary"></summary>
+        <ul id="crawl-errors"></ul>
+      </details>
+    </div>
+
+    <datalist id="local-files">
+      {% for f in console_data.localFiles %}<option value="{{ f }}">{% endfor %}
+    </datalist>
+    <script type="application/json" id="console-data">{{ console_data | tojson }}</script>
+    <script src="/static/console.js?v={{ version }}" defer></script>
+  {% endif %}
+</section>
+
+<h2>Stored pages</h2>
+<p id="pages-empty" class="notice" {% if pages %}hidden{% endif %}>No pages stored yet. Add sources above and press <strong>Recrawl now</strong>.</p>
+<table class="table" id="pages-table" {% if not pages %}hidden{% endif %}>
+  <thead><tr><th>Title</th><th>Source</th><th>Sections</th><th>Last scraped (UTC)</th></tr></thead>
+  <tbody>
+    {% for p in pages %}
+      <tr>
+        <td><a href="/pages/{{ p.id }}">{{ p.title }}</a><div class="muted small">{{ p.url }}</div></td>
+        <td>{{ p.source_name }}</td>
+        <td>{{ p.section_count }}</td>
+        <td class="small">{{ p.last_scraped_at }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

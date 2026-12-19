@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ section.heading }}{% endblock %}
+{% block content %}
+{% set qs = ("?q=" ~ (q | urlencode)) if q else "" %}
+<nav class="crumbs crumbs-top">
+  {% if q %}<a href="/?q={{ q | urlencode }}">← Results</a> · {% endif %}
+  <a href="/pages/{{ section.page_id }}{{ qs }}">{{ section.page_title }}</a>
+  {% for h in section.heading_path[1:] %} › {{ h }}{% endfor %}
+</nav>
+
+<article class="section-card">
+  <h1>{{ section.heading | highlight(terms) }}</h1>
+  <p class="meta">
+    Section {{ position }} of {{ count }} ·
+    {% if is_link(section.page_url) %}
+      <a href="{{ section.page_url }}#{{ section.anchor }}" rel="noopener noreferrer nofollow" target="_blank">Open original ↗</a>
+    {% else %}
+      <span title="Local source file">{{ section.page_url }}</span>
+    {% endif %}
+  </p>
+  <div class="content">
+    {% for block in blocks %}<p>{{ block | highlight(terms) }}</p>{% endfor %}
+  </div>
+</article>
+
+<nav class="pager">
+  {% if prev %}<a href="/sections/{{ prev.id }}{{ qs }}">← {{ prev.heading }}</a>{% else %}<span></span>{% endif %}
+  {% if next %}<a href="/sections/{{ next.id }}{{ qs }}">{{ next.heading }} →</a>{% endif %}
+</nav>
+{% endblock %}

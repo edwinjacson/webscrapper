@@ -1,0 +1,45 @@
+services:
+  web:
+    build: .
+    image: webscrapper:latest
+    container_name: webscrapper-web
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Container paths always win over values from .env
+      DATABASE_PATH: /data/scraper.db
+      SOURCES_FILE: /app/config/sources.yaml
+      HOST: 0.0.0.0
+      PORT: "8000"   # in-container port; the host port is ${PORT} below
+      SCRAPE_ON_STARTUP: ${SCRAPE_ON_STARTUP:-true}
+      # Protects the sources console; set it in .env (ADMIN_PASSWORD=...)
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    ports:
+      - "${PORT:-8000}:8000"
+    volumes:
+      - scraper-data:/data
+      # Edit sources and add pages on the host without rebuilding the image
+      - ./config:/app/config:ro
+      - ./sample_pages:/app/sample_pages:ro
+    restart: unless-stopped
+
+  # One-off scrape job:  docker compose run --rm scraper
+  scraper:
+    image: webscrapper:latest
+    build: .
+    profiles: ["tools"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_PATH: /data/scraper.db
+      SOURCES_FILE: /app/config/sources.yaml
+    command: ["python", "-m", "app.cli", "scrape"]
+    volumes:
+      - scraper-data:/data
+      - ./config:/app/config:ro
+      - ./sample_pages:/app/sample_pages:ro
+
+volumes:
+  scraper-data:

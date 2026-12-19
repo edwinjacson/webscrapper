@@ -1,0 +1,9 @@
+[project]
+name = "webscrapper"
+version = "1.0.0"
+description = "BeautifulSoup web scraper with a SQLite full-text search UI"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

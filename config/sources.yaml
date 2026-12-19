@@ -1,0 +1,36 @@
+# Initial list of pages to scrape. It is imported into the database the FIRST time the app runs;
+# after that, edit the list in the Sources console on the /pages screen of the web UI.
+# To load this file again (replacing the stored list): python -m app.cli import-sources
+#
+# Each entry needs exactly ONE of:
+#   url:  an http(s) page                       -> fetched over the network
+#   path: a local HTML file or glob pattern      -> read from disk; must be inside sample_pages/
+#
+# Optional per entry:
+#   name:              label shown in the UI (defaults to the url/path)
+#   content_selector:  CSS selector of the main content (default: <main>, <article>, then <body>)
+#   exclude_selectors: list of CSS selectors to strip before extracting text
+#
+# Re-running the scraper is safe: unchanged pages are skipped, changed pages are re-indexed.
+
+sources:
+  # --- Dummy pages shipped with the project (replace/extend with your own) ---
+  - name: Python basics (sample)
+    path: sample_pages/python-basics.html
+
+  - name: Docker deployment (sample)
+    path: sample_pages/docker-deployment.html
+    exclude_selectors:
+      - .newsletter-popup
+
+  - name: Scraping ethics (sample)
+    path: sample_pages/web-scraping-ethics.html
+    content_selector: "#content"
+
+  # --- Example of a live page; uncomment and edit ---
+  # - name: Example.com
+  #   url: https://example.com/
+  #
+  # --- Example of a whole folder of saved pages ---
+  # - name: My saved pages
+  #   path: sample_pages/**/*.html

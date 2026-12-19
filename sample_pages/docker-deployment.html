@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Deploying Applications with Docker</title>
+  <meta name="description" content="Containers, images, volumes and compose files explained.">
+</head>
+<body>
+  <nav>Docs · Blog · About</nav>
+  <article>
+    <h1>Deploying Applications with Docker</h1>
+    <p>Docker packages an application together with its runtime and dependencies into an image that runs the same way on every machine.</p>
+
+    <h2>Images and containers</h2>
+    <p>An image is a read-only template built from a Dockerfile. A container is a running instance of an image with its own writable layer.</p>
+    <h3>Multi-stage builds</h3>
+    <p>Multi-stage builds compile dependencies in a builder stage and copy only the results into a slim runtime image, which keeps production images small and reduces the attack surface.</p>
+
+    <h2>Persisting data with volumes</h2>
+    <p>Containers are ephemeral. Anything written inside the container filesystem is lost when it is removed, so databases and uploads should live on a named volume or bind mount.</p>
+    <dl>
+      <dt>Named volume</dt><dd>Managed by Docker, ideal for databases.</dd>
+      <dt>Bind mount</dt><dd>Maps a host directory, handy for configuration files.</dd>
+    </dl>
+
+    <h2>Docker Compose</h2>
+    <p>Compose describes multi-container applications in a single YAML file. Start everything with <code>docker compose up -d</code> and follow logs with <code>docker compose logs -f</code>.</p>
+
+    <h2>Health checks</h2>
+    <p>A HEALTHCHECK instruction lets the orchestrator know when the application is ready to receive traffic and restart it automatically when it stops responding.</p>
+  </article>
+  <div class="newsletter-popup">Subscribe to our newsletter!</div>
+</body>
+</html>
